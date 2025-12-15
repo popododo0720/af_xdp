@@ -1,0 +1,509 @@
+warning: xdptest@0.1.0:    Compiling proc-macro2 v1.0.103
+warning: xdptest@0.1.0:    Compiling quote v1.0.42
+warning: xdptest@0.1.0:    Compiling unicode-ident v1.0.22
+warning: xdptest@0.1.0:    Compiling serde_core v1.0.228
+warning: xdptest@0.1.0:    Compiling compiler_builtins v0.1.160 (/root/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/compiler-builtins/compiler-builtins)
+warning: xdptest@0.1.0:    Compiling thiserror v2.0.17
+warning: xdptest@0.1.0:    Compiling camino v1.2.1
+warning: xdptest@0.1.0:    Compiling serde v1.0.228
+warning: xdptest@0.1.0:    Compiling serde_json v1.0.145
+warning: xdptest@0.1.0:    Compiling ryu v1.0.20
+warning: xdptest@0.1.0:    Compiling itoa v1.0.15
+warning: xdptest@0.1.0:    Compiling memchr v2.7.6
+warning: xdptest@0.1.0:    Compiling anyhow v1.0.100
+warning: xdptest@0.1.0:    Compiling rustversion v1.0.22
+warning: xdptest@0.1.0:    Compiling core v0.0.0 (/root/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core)
+warning: xdptest@0.1.0:    Compiling version_check v0.9.5
+warning: xdptest@0.1.0:    Compiling rustix v0.38.44
+warning: xdptest@0.1.0:    Compiling bitflags v2.10.0
+warning: xdptest@0.1.0:    Compiling linux-raw-sys v0.4.15
+warning: xdptest@0.1.0:    Compiling autocfg v1.5.0
+warning: xdptest@0.1.0:    Compiling either v1.15.0
+warning: xdptest@0.1.0:    Compiling proc-macro2-diagnostics v0.10.1
+warning: xdptest@0.1.0:    Compiling home v0.5.12
+warning: xdptest@0.1.0:    Compiling memoffset v0.9.1
+warning: xdptest@0.1.0:    Compiling syn v2.0.111
+warning: xdptest@0.1.0:    Compiling which v6.0.3
+warning: xdptest@0.1.0:    Compiling xdptest-ebpf v0.1.0 (/root/xdptest/xdptest-ebpf)
+warning: xdptest@0.1.0:    Compiling cargo-platform v0.3.2
+warning: xdptest@0.1.0:    Compiling semver v1.0.27
+warning: xdptest@0.1.0:    Compiling thiserror-impl v2.0.17
+warning: xdptest@0.1.0:    Compiling serde_derive v1.0.228
+warning: xdptest@0.1.0:    Compiling num_enum_derive v0.7.5
+warning: xdptest@0.1.0:    Compiling aya-ebpf-macros v0.1.2 (https://github.com/aya-rs/aya#28ae4b98)
+warning: xdptest@0.1.0:    Compiling num_enum v0.7.5
+warning: xdptest@0.1.0:    Compiling aya-log-common v0.1.16 (https://github.com/aya-rs/aya#28ae4b98)
+warning: xdptest@0.1.0:    Compiling aya-log-parser v0.1.14 (https://github.com/aya-rs/aya#28ae4b98)
+warning: xdptest@0.1.0:    Compiling aya-log-ebpf-macros v0.1.1 (https://github.com/aya-rs/aya#28ae4b98)
+warning: xdptest@0.1.0:    Compiling cargo_metadata v0.23.1
+warning: xdptest@0.1.0:    Compiling aya-build v0.1.3 (https://github.com/aya-rs/aya#28ae4b98)
+warning: xdptest@0.1.0:    Compiling aya-ebpf-cty v0.2.3 (https://github.com/aya-rs/aya#28ae4b98)
+warning: xdptest@0.1.0:    Compiling aya-ebpf-bindings v0.1.2 (https://github.com/aya-rs/aya#28ae4b98)
+warning: xdptest@0.1.0:    Compiling aya-ebpf v0.1.2 (https://github.com/aya-rs/aya#28ae4b98)
+warning: xdptest@0.1.0:    Compiling xdptest-common v0.1.0 (/root/xdptest/xdptest-common)
+warning: xdptest@0.1.0:    Compiling network-types v0.1.0
+warning: xdptest@0.1.0:    Compiling aya-log-ebpf v0.1.2 (https://github.com/aya-rs/aya#28ae4b98)
+warning: xdptest@0.1.0:     Finished `release` profile [optimized] target(s) in 12.14s
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.06s
+     Running `sudo -E target/debug/xdptest`
+Error: the BPF_PROG_LOAD syscall returned Permission denied (os error 13). Verifier output: 0: R1=ctx() R10=fp0
+; #[xdp]
+0: (b7) r0 = 2                        ; R0_w=2
+; unsafe { (*self.ctx).data_end as usize }
+1: (61) r2 = *(u32 *)(r1 +4)          ; R1=ctx() R2_w=pkt_end()
+; unsafe { (*self.ctx).data as usize }
+2: (61) r3 = *(u32 *)(r1 +0)          ; R1=ctx() R3_w=pkt(r=0)
+; if start + offset + len > end {
+3: (bf) r6 = r3                       ; R3_w=pkt(r=0) R6_w=pkt(r=0)
+4: (07) r6 += 14                      ; R6_w=pkt(off=14,r=0)
+; let ethhdr: *const EthHdr = ptr_at(&ctx, offset)?;
+5: (2d) if r6 > r2 goto pc+1038       ; R2_w=pkt_end() R6_w=pkt(off=14,r=14)
+; let src_mac = unsafe { (*ethhdr).src_addr };
+6: (bf) r4 = r3                       ; R3_w=pkt(r=14) R4_w=pkt(r=14)
+7: (07) r4 += 6                       ; R4_w=pkt(off=6,r=14)
+8: (bf) r5 = r10                      ; R5_w=fp0 R10=fp0
+9: (07) r5 += -30                     ; R5_w=fp-30
+10: (71) r7 = *(u8 *)(r4 +0)          ; R4_w=pkt(off=6,r=14) R7_w=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+11: (73) *(u8 *)(r5 +0) = r7          ; R5_w=fp-30 R7_w=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) fp-32=?????m??
+12: (71) r7 = *(u8 *)(r4 +1)          ; R4_w=pkt(off=6,r=14) R7_w=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+13: (73) *(u8 *)(r5 +1) = r7          ; R5_w=fp-30 R7_w=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) fp-32=????mm??
+14: (71) r7 = *(u8 *)(r4 +2)          ; R4_w=pkt(off=6,r=14) R7_w=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+15: (73) *(u8 *)(r5 +2) = r7          ; R5_w=fp-30 R7_w=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) fp-32=???mmm??
+16: (71) r7 = *(u8 *)(r4 +3)          ; R4_w=pkt(off=6,r=14) R7_w=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+17: (73) *(u8 *)(r5 +3) = r7          ; R5_w=fp-30 R7_w=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) fp-32=??mmmm??
+18: (71) r7 = *(u8 *)(r4 +4)          ; R4_w=pkt(off=6,r=14) R7_w=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+19: (73) *(u8 *)(r5 +4) = r7          ; R5_w=fp-30 R7_w=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) fp-32=?mmmmm??
+20: (71) r7 = *(u8 *)(r4 +5)          ; R4_w=pkt(off=6,r=14) R7_w=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+21: (73) *(u8 *)(r5 +5) = r7          ; R5_w=fp-30 R7_w=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) fp-32=mmmmmm??
+22: (bf) r4 = r10                     ; R4_w=fp0 R10=fp0
+23: (07) r4 += -24                    ; R4_w=fp-24
+; let dst_mac = unsafe { (*ethhdr).dst_addr };
+24: (71) r5 = *(u8 *)(r3 +0)          ; R3_w=pkt(r=14) R5_w=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+25: (73) *(u8 *)(r4 +0) = r5          ; R4_w=fp-24 R5_w=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) fp-24=???????scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+26: (71) r5 = *(u8 *)(r3 +1)          ; R3_w=pkt(r=14) R5_w=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+27: (73) *(u8 *)(r4 +1) = r5          ; R4_w=fp-24 R5_w=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) fp-24=??????mm
+28: (71) r5 = *(u8 *)(r3 +2)          ; R3_w=pkt(r=14) R5_w=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+29: (73) *(u8 *)(r4 +2) = r5          ; R4_w=fp-24 R5_w=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) fp-24=?????mmm
+30: (71) r5 = *(u8 *)(r3 +3)          ; R3_w=pkt(r=14) R5_w=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+31: (73) *(u8 *)(r4 +3) = r5          ; R4_w=fp-24 R5_w=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) fp-24=????mmmm
+32: (71) r5 = *(u8 *)(r3 +4)          ; R3_w=pkt(r=14) R5_w=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+33: (73) *(u8 *)(r4 +4) = r5          ; R4_w=fp-24 R5_w=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) fp-24=???mmmmm
+34: (71) r5 = *(u8 *)(r3 +5)          ; R3_w=pkt(r=14) R5_w=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+35: (73) *(u8 *)(r4 +5) = r5          ; R4_w=fp-24 R5_w=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) fp-24=??mmmmmm
+; EtherType::try_from(self.ether_type)
+36: (71) r5 = *(u8 *)(r3 +12)         ; R3_w=pkt(r=14) R5_w=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+37: (71) r4 = *(u8 *)(r3 +13)         ; R3_w=pkt(r=14) R4_w=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+38: (67) r4 <<= 8                     ; R4_w=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xff00,var_off=(0x0; 0xff00))
+39: (4f) r4 |= r5                     ; R4_w=scalar() R5_w=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+40: (b7) r8 = 14                      ; R8_w=14
+; intrinsics::bswap(self as $ActualT) as Self
+41: (dc) r4 = be16 r4                 ; R4_w=scalar()
+; match value.to_be() {
+42: (15) if r4 == 0x800 goto pc+10    ; R4_w=scalar()
+43: (55) if r4 != 0x8100 goto pc+1000         ; R4=0x8100
+; if start + offset + len > end {
+44: (07) r3 += 18                     ; R3_w=pkt(off=18,r=14)
+; let vlanhdr: *const VlanHdr = ptr_at(&ctx, offset)?;
+45: (2d) if r3 > r2 goto pc+998       ; R2=pkt_end() R3_w=pkt(off=18,r=18)
+; ether_type = unsafe { (*vlanhdr).eth_type };
+46: (71) r4 = *(u8 *)(r6 +2)          ; R4_w=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R6=pkt(off=14,r=18)
+47: (71) r5 = *(u8 *)(r6 +3)          ; R5_w=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R6=pkt(off=14,r=18)
+48: (67) r5 <<= 8                     ; R5_w=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xff00,var_off=(0x0; 0xff00))
+49: (4f) r5 |= r4                     ; R4_w=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R5_w=scalar()
+50: (b7) r8 = 18                      ; R8_w=18
+51: (bf) r6 = r3                      ; R3=pkt(off=18,r=18) R6=pkt(off=18,r=18)
+; if ether_type != EtherType::Ipv4 {
+52: (55) if r5 != 0x8 goto pc+991     ; R5=8
+; if start + offset + len > end {
+53: (bf) r3 = r6                      ; R3_w=pkt(off=18,r=18) R6=pkt(off=18,r=18)
+54: (07) r3 += 20                     ; R3_w=pkt(off=38,r=18)
+; let ipv4hdr: *const Ipv4Hdr = ptr_at(&ctx, offset)?;
+55: (2d) if r3 > r2 goto pc+988       ; R2=pkt_end() R3_w=pkt(off=38,r=38)
+56: (7b) *(u64 *)(r10 -40) = r1       ; R1=ctx() R10=fp0 fp-40_w=ctx()
+; let src_ip = u32::from_be_bytes(unsafe { (*ipv4hdr).src_addr });
+57: (71) r1 = *(u8 *)(r6 +13)         ; R1_w=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R6=pkt(off=18,r=38)
+58: (67) r1 <<= 8                     ; R1_w=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xff00,var_off=(0x0; 0xff00))
+59: (71) r2 = *(u8 *)(r6 +12)         ; R2_w=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R6=pkt(off=18,r=38)
+60: (4f) r1 |= r2                     ; R1_w=scalar() R2_w=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+61: (71) r2 = *(u8 *)(r6 +14)         ; R2_w=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R6=pkt(off=18,r=38)
+62: (67) r2 <<= 16                    ; R2_w=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xff0000,var_off=(0x0; 0xff0000))
+63: (71) r7 = *(u8 *)(r6 +15)         ; R6=pkt(off=18,r=38) R7_w=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+64: (67) r7 <<= 24                    ; R7_w=scalar(smin=0,smax=umax=umax32=0xff000000,smax32=0x7f000000,var_off=(0x0; 0xff000000))
+65: (4f) r7 |= r2                     ; R2_w=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xff0000,var_off=(0x0; 0xff0000)) R7_w=scalar()
+66: (4f) r7 |= r1                     ; R1_w=scalar() R7_w=scalar()
+; let dst_ip = u32::from_be_bytes(unsafe { (*ipv4hdr).dst_addr });
+67: (71) r1 = *(u8 *)(r6 +17)         ; R1_w=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R6=pkt(off=18,r=38)
+68: (67) r1 <<= 8                     ; R1_w=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xff00,var_off=(0x0; 0xff00))
+69: (71) r2 = *(u8 *)(r6 +16)         ; R2_w=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R6=pkt(off=18,r=38)
+70: (4f) r1 |= r2                     ; R1_w=scalar() R2_w=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+71: (71) r2 = *(u8 *)(r6 +18)         ; R2_w=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R6=pkt(off=18,r=38)
+72: (67) r2 <<= 16                    ; R2_w=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xff0000,var_off=(0x0; 0xff0000))
+73: (71) r9 = *(u8 *)(r6 +19)         ; R6=pkt(off=18,r=38) R9_w=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+74: (67) r9 <<= 24                    ; R9_w=scalar(smin=0,smax=umax=umax32=0xff000000,smax32=0x7f000000,var_off=(0x0; 0xff000000))
+75: (4f) r9 |= r2                     ; R2_w=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xff0000,var_off=(0x0; 0xff0000)) R9_w=scalar()
+76: (4f) r9 |= r1                     ; R1_w=scalar() R9_w=scalar()
+; intrinsics::bswap(self as $ActualT) as Self
+77: (dc) r7 = be32 r7                 ; R7_w=scalar()
+78: (63) *(u32 *)(r10 -16) = r7       ; R7_w=scalar() R10=fp0 fp-16=????mmmm
+79: (bf) r2 = r10                     ; R2_w=fp0 R10=fp0
+80: (07) r2 += -16                    ; R2_w=fp-16
+; fun(map, key)
+81: (18) r1 = 0xffff8d0c7372a400      ; R1_w=map_ptr(map=BLOCKLIST,ks=4,vs=4)
+83: (85) call bpf_map_lookup_elem#1   ; R0=map_value_or_null(id=1,map=BLOCKLIST,ks=4,vs=4)
+84: (b7) r2 = 1                       ; R2_w=1
+; intrinsics::bswap(self as $ActualT) as Self
+85: (dc) r9 = be32 r9                 ; R9_w=scalar()
+; let is_blocked = block_ip(src_ip) || block_ip(dst_ip);
+86: (55) if r0 != 0x0 goto pc+9       ; R0=0
+87: (63) *(u32 *)(r10 -16) = r9       ; R9_w=scalar() R10=fp0 fp-16=????mmmm
+88: (bf) r2 = r10                     ; R2_w=fp0 R10=fp0
+89: (07) r2 += -16                    ; R2_w=fp-16
+; fun(map, key)
+90: (18) r1 = 0xffff8d0c7372a400      ; R1_w=map_ptr(map=BLOCKLIST,ks=4,vs=4)
+92: (85) call bpf_map_lookup_elem#1   ; R0=map_value_or_null(id=2,map=BLOCKLIST,ks=4,vs=4)
+93: (b7) r2 = 1                       ; R2_w=1
+; matches!(*self, Some(_))
+94: (55) if r0 != 0x0 goto pc+1 96: R0=map_value(map=BLOCKLIST,ks=4,vs=4) R2_w=1 R6=pkt(off=18,r=38) R7=scalar() R8=18 R9=scalar() R10=fp0 fp-16=????mmmm fp-24=??mmmmmm fp-32=mmmmmm?? fp-40=ctx()
+; let protocol = unsafe { (*ipv4hdr).proto };
+96: (71) r3 = *(u8 *)(r6 +9)          ; R3_w=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R6=pkt(off=18,r=38)
+97: (b7) r0 = 2                       ; R0_w=2
+98: (79) r1 = *(u64 *)(r10 -40)       ; R1_w=ctx() R10=fp0 fp-40=ctx()
+; if protocol != IpProto::Tcp {
+99: (55) if r3 != 0x6 goto pc+944     ; R3_w=6
+; (self.vihl & 0xF) << 2
+100: (71) r3 = *(u8 *)(r6 +0)         ; R3_w=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R6=pkt(off=18,r=38)
+; (self.vihl & 0xF) << 2
+101: (67) r3 <<= 4                    ; R3_w=scalar(smin=smin32=0,smax=umax=smax32=umax32=4080,var_off=(0x0; 0xff0))
+; (ihl as usize) * 4
+102: (57) r3 &= 240                   ; R3_w=scalar(smin=smin32=0,smax=umax=smax32=umax32=240,var_off=(0x0; 0xf0))
+; offset += ipv4_hdr_len(ipv4hdr);
+103: (0f) r8 += r3                    ; R3_w=scalar(smin=smin32=0,smax=umax=smax32=umax32=240,var_off=(0x0; 0xf0)) R8_w=scalar(smin=umin=smin32=umin32=18,smax=umax=smax32=umax32=258,var_off=(0x2; 0x1f0))
+; unsafe { (*self.ctx).data as usize }
+104: (61) r3 = *(u32 *)(r1 +0)        ; R1_w=ctx() R3_w=pkt(r=0)
+; if start + offset + len > end {
+105: (bf) r6 = r8                     ; R6_w=scalar(id=6,smin=umin=smin32=umin32=18,smax=umax=smax32=umax32=258,var_off=(0x2; 0x1f0)) R8_w=scalar(id=6,smin=umin=smin32=umin32=18,smax=umax=smax32=umax32=258,var_off=(0x2; 0x1f0))
+106: (0f) r6 += r3                    ; R3_w=pkt(r=0) R6_w=pkt(id=7,r=0,smin=umin=smin32=umin32=18,smax=umax=smax32=umax32=258,var_off=(0x2; 0x1f0))
+107: (bf) r3 = r6                     ; R3_w=pkt(id=7,r=0,smin=umin=smin32=umin32=18,smax=umax=smax32=umax32=258,var_off=(0x2; 0x1f0)) R6_w=pkt(id=7,r=0,smin=umin=smin32=umin32=18,smax=umax=smax32=umax32=258,var_off=(0x2; 0x1f0))
+108: (07) r3 += 20                    ; R3_w=pkt(id=7,off=20,r=0,smin=umin=smin32=umin32=18,smax=umax=smax32=umax32=258,var_off=(0x2; 0x1f0))
+; unsafe { (*self.ctx).data_end as usize }
+109: (61) r4 = *(u32 *)(r1 +4)        ; R1=ctx() R4=pkt_end()
+; let tcphdr: *const TcpHdr = ptr_at(&ctx, offset)?;
+110: (2d) if r3 > r4 goto pc+933      ; R3=pkt(id=7,off=20,r=20,smin=umin=smin32=umin32=18,smax=umax=smax32=umax32=258,var_off=(0x2; 0x1f0)) R4=pkt_end()
+; let src_port = u16::from_be_bytes(unsafe { (*tcphdr).source });
+111: (71) r4 = *(u8 *)(r6 +1)         ; R4_w=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R6=pkt(id=7,r=20,smin=umin=smin32=umin32=18,smax=umax=smax32=umax32=258,var_off=(0x2; 0x1f0))
+112: (67) r4 <<= 8                    ; R4_w=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xff00,var_off=(0x0; 0xff00))
+113: (71) r3 = *(u8 *)(r6 +0)         ; R3_w=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R6=pkt(id=7,r=20,smin=umin=smin32=umin32=18,smax=umax=smax32=umax32=258,var_off=(0x2; 0x1f0))
+114: (4f) r4 |= r3                    ; R3_w=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R4_w=scalar()
+; let dst_port = u16::from_be_bytes(unsafe { (*tcphdr).dest });
+115: (71) r3 = *(u8 *)(r6 +2)         ; R3_w=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R6=pkt(id=7,r=20,smin=umin=smin32=umin32=18,smax=umax=smax32=umax32=258,var_off=(0x2; 0x1f0))
+116: (71) r5 = *(u8 *)(r6 +3)         ; R5_w=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R6=pkt(id=7,r=20,smin=umin=smin32=umin32=18,smax=umax=smax32=umax32=258,var_off=(0x2; 0x1f0))
+117: (67) r5 <<= 8                    ; R5_w=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xff00,var_off=(0x0; 0xff00))
+118: (4f) r5 |= r3                    ; R3_w=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R5_w=scalar()
+; port == 80 || port == 443 
+119: (15) if r4 == 0x5000 goto pc+19          ; R4_w=scalar()
+120: (15) if r4 == 0xbb01 goto pc+18          ; R4=scalar()
+121: (7b) *(u64 *)(r10 -56) = r6      ; R6=pkt(id=7,r=20,smin=umin=smin32=umin32=18,smax=umax=smax32=umax32=258,var_off=(0x2; 0x1f0)) R10=fp0 fp-56_w=pkt(id=7,r=20,smin=umin=smin32=umin32=18,smax=umax=smax32=umax32=258,var_off=(0x2; 0x1f0))
+122: (bf) r6 = r4                     ; R4=scalar(id=8) R6_w=scalar(id=8)
+123: (7b) *(u64 *)(r10 -48) = r5      ; R5=scalar() R10=fp0 fp-48_w=mmmmmmmm
+; port == 80 || port == 443 
+124: (57) r5 &= 65535                 ; R5_w=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))
+125: (b7) r3 = 1                      ; R3_w=1
+126: (b7) r4 = 1                      ; R4_w=1
+127: (15) if r5 == 0xbb01 goto pc+1   ; R5_w=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))
+128: (b7) r4 = 0                      ; R4=0
+129: (15) if r5 == 0x5000 goto pc+1 131: R0=2 R1=ctx() R2=1 R3=1 R4=0 R5=20480 R6=scalar(id=8) R7=scalar() R8=scalar(id=6,smin=umin=smin32=umin32=18,smax=umax=smax32=umax32=258,var_off=(0x2; 0x1f0)) R9=scalar() R10=fp0 fp-16=????mmmm fp-24=??mmmmmm fp-32=mmmmmm?? fp-40=ctx() fp-48=mmmmmmmm fp-56=pkt(id=7,r=20,smin=umin=smin32=umin32=18,smax=umax=smax32=umax32=258,var_off=(0x2; 0x1f0))
+131: (4f) r3 |= r4                    ; R3_w=1 R4=0
+132: (5f) r2 &= r3                    ; R2_w=1 R3_w=1
+133: (57) r2 &= 1                     ; R2_w=1
+134: (bf) r4 = r6                     ; R4_w=scalar(id=8) R6=scalar(id=8)
+135: (79) r5 = *(u64 *)(r10 -48)      ; R5_w=scalar() R10=fp0 fp-48=mmmmmmmm
+136: (79) r6 = *(u64 *)(r10 -56)      ; R6_w=pkt(id=7,r=20,smin=umin=smin32=umin32=18,smax=umax=smax32=umax32=258,var_off=(0x2; 0x1f0)) R10=fp0 fp-56=pkt(id=7,r=20,smin=umin=smin32=umin32=18,smax=umax=smax32=umax32=258,var_off=(0x2; 0x1f0))
+137: (55) if r2 != 0x0 goto pc+3      ; R2_w=1
+; if (is_http_port(src_port) || is_http_port(dst_port)) && is_blocked {
+141: (dc) r5 = be16 r5                ; R5_w=scalar()
+142: (7b) *(u64 *)(r10 -48) = r5      ; R5_w=scalar() R10=fp0 fp-48_w=mmmmmmmm
+143: (dc) r4 = be16 r4                ; R4_w=scalar()
+; intrinsics::volatile_load(src)
+144: (7b) *(u64 *)(r10 -56) = r4      ; R4_w=scalar() R10=fp0 fp-56_w=mmmmmmmm
+145: (18) r2 = 0xffff8d0b188f8f96     ; R2_w=map_value(map=.rodata,ks=4,vs=71,off=70)
+147: (71) r2 = *(u8 *)(r2 +0)         ; R2_w=255
+148: (b7) r3 = 3                      ; R3_w=3
+; info!(&ctx, "Blocked HTTP: {:i}:{} -> {:i}:{}", src_ip, src_port, dst_ip, dst_port);
+149: (2d) if r3 > r2 goto pc+419      ; R2_w=255 R3_w=3
+150: (b7) r2 = 139                    ; R2_w=139
+; crate::intrinsics::black_box(dummy)
+151: (6b) *(u16 *)(r10 -18) = r2      ; R2_w=139 R10=fp0 fp-24=mmmmmmmm
+152: (bf) r2 = r10                    ; R2_w=fp0 R10=fp0
+153: (07) r2 += -18                   ; R2_w=fp-18
+154: (b7) r2 = 64                     ; R2_w=64
+155: (69) r4 = *(u16 *)(r10 -18)      ; R4=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff)) R10=fp0 fp-24=mmmmmmmm
+; info!(&ctx, "Blocked HTTP: {:i}:{} -> {:i}:{}", src_ip, src_port, dst_ip, dst_port);
+156: (25) if r4 > 0x40 goto pc+583    ; R4=scalar(smin=smin32=0,smax=umax=smax32=umax32=64,var_off=(0x0; 0x7f))
+; fun(ringbuf, size, flags)
+157: (18) r1 = 0xffff8d0b188f8600     ; R1_w=map_ptr(map=AYA_LOGS,ks=0,vs=0)
+159: (7b) *(u64 *)(r10 -64) = r2      ; R2=64 R10=fp0 fp-64_w=64
+160: (b7) r3 = 0                      ; R3_w=0
+161: (85) call bpf_ringbuf_reserve#131        ; R0_w=ringbuf_mem_or_null(id=10,ref_obj_id=10,sz=64) refs=10
+; info!(&ctx, "Blocked HTTP: {:i}:{} -> {:i}:{}", src_ip, src_port, dst_ip, dst_port);
+162: (15) if r0 == 0x0 goto pc+405    ; R0_w=ringbuf_mem(ref_obj_id=10,sz=64) refs=10
+; crate::intrinsics::black_box(dummy)
+163: (79) r1 = *(u64 *)(r10 -64)      ; R1_w=64 R10=fp0 fp-64_w=64 refs=10
+164: (7b) *(u64 *)(r10 -8) = r1       ; R1_w=64 R10=fp0 fp-8_w=64 refs=10
+165: (7b) *(u64 *)(r10 -16) = r0      ; R0_w=ringbuf_mem(ref_obj_id=10,sz=64) R10=fp0 fp-16_w=ringbuf_mem(ref_obj_id=10,sz=64) refs=10
+166: (bf) r1 = r10                    ; R1_w=fp0 R10=fp0 refs=10
+167: (07) r1 += -16                   ; R1_w=fp-16 refs=10
+; info!(&ctx, "Blocked HTTP: {:i}:{} -> {:i}:{}", src_ip, src_port, dst_ip, dst_port);
+168: (79) r1 = *(u64 *)(r10 -16)      ; R1_w=ringbuf_mem(ref_obj_id=10,sz=64) R10=fp0 fp-16_w=ringbuf_mem(ref_obj_id=10,sz=64) refs=10
+169: (b7) r2 = 2                      ; R2_w=2 refs=10
+; inner
+170: (79) r3 = *(u64 *)(r10 -8)       ; R3=64 R10=fp0 fp-8=64 refs=10
+; if self < rhs {
+171: (2d) if r2 > r3 goto pc+394      ; R2=2 R3=64 refs=10
+; info!(&ctx, "Blocked HTTP: {:i}:{} -> {:i}:{}", src_ip, src_port, dst_ip, dst_port);
+172: (69) r2 = *(u16 *)(r10 -18)      ; R2_w=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff)) R10=fp0 fp-24=mmmmmmmm refs=10
+; unsafe { crate::intrinsics::copy_nonoverlapping(src, dst, count) }
+173: (73) *(u8 *)(r1 +0) = r2         ; R1=ringbuf_mem(ref_obj_id=10,sz=64) R2_w=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff)) refs=10
+174: (77) r2 >>= 8                    ; R2_w=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) refs=10
+175: (73) *(u8 *)(r1 +1) = r2         ; R1=ringbuf_mem(ref_obj_id=10,sz=64) R2_w=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) refs=10
+; info!(&ctx, "Blocked HTTP: {:i}:{} -> {:i}:{}", src_ip, src_port, dst_ip, dst_port);
+176: (79) r1 = *(u64 *)(r10 -16)      ; R1_w=ringbuf_mem(ref_obj_id=10,sz=64) R10=fp0 fp-16=ringbuf_mem(ref_obj_id=10,sz=64) refs=10
+177: (b7) r2 = 3                      ; R2_w=3 refs=10
+; inner
+178: (79) r3 = *(u64 *)(r10 -8)       ; R3_w=64 R10=fp0 fp-8=64 refs=10
+; if self < rhs {
+179: (2d) if r2 > r3 goto pc+386      ; R2_w=3 R3_w=64 refs=10
+180: (b7) r2 = 0                      ; R2_w=0 refs=10
+; unsafe { crate::intrinsics::copy_nonoverlapping(src, dst, count) }
+181: (73) *(u8 *)(r1 +2) = r2         ; R1_w=ringbuf_mem(ref_obj_id=10,sz=64) R2_w=0 refs=10
+; info!(&ctx, "Blocked HTTP: {:i}:{} -> {:i}:{}", src_ip, src_port, dst_ip, dst_port);
+182: (79) r1 = *(u64 *)(r10 -16)      ; R1_w=ringbuf_mem(ref_obj_id=10,sz=64) R10=fp0 fp-16=ringbuf_mem(ref_obj_id=10,sz=64) refs=10
+183: (b7) r3 = 5                      ; R3_w=5 refs=10
+; inner
+184: (79) r4 = *(u64 *)(r10 -8)       ; R4=64 R10=fp0 fp-8=64 refs=10
+; if self < rhs {
+185: (2d) if r3 > r4 goto pc+380      ; R3=5 R4=64 refs=10
+; unsafe { crate::intrinsics::copy_nonoverlapping(src, dst, count) }
+186: (73) *(u8 *)(r1 +4) = r2         ; R1=ringbuf_mem(ref_obj_id=10,sz=64) R2=0 refs=10
+187: (b7) r2 = 7                      ; R2_w=7 refs=10
+188: (73) *(u8 *)(r1 +3) = r2         ; R1=ringbuf_mem(ref_obj_id=10,sz=64) R2_w=7 refs=10
+; info!(&ctx, "Blocked HTTP: {:i}:{} -> {:i}:{}", src_ip, src_port, dst_ip, dst_port);
+189: (79) r1 = *(u64 *)(r10 -16)      ; R1_w=ringbuf_mem(ref_obj_id=10,sz=64) R10=fp0 fp-16=ringbuf_mem(ref_obj_id=10,sz=64) refs=10
+190: (b7) r2 = 12                     ; R2_w=12 refs=10
+; inner
+191: (79) r3 = *(u64 *)(r10 -8)       ; R3_w=64 R10=fp0 fp-8=64 refs=10
+; if self < rhs {
+192: (2d) if r2 > r3 goto pc+373      ; R2_w=12 R3_w=64 refs=10
+; let ptr = unsafe { crate::intrinsics::offset(ptr, offset) };
+193: (07) r1 += 5                     ; R1_w=ringbuf_mem(ref_obj_id=10,off=5,sz=64) refs=10
+; unsafe { crate::intrinsics::copy_nonoverlapping(src, dst, count) }
+194: (18) r2 = 0xffff8d0b188f8f50     ; R2_w=map_value(map=.rodata,ks=4,vs=71) refs=10
+196: (71) r3 = *(u8 *)(r2 +0)         ; R2_w=map_value(map=.rodata,ks=4,vs=71) R3_w=120 refs=10
+197: (73) *(u8 *)(r1 +0) = r3         ; R1_w=ringbuf_mem(ref_obj_id=10,off=5,sz=64) R3_w=120 refs=10
+198: (71) r3 = *(u8 *)(r2 +1)         ; R2_w=map_value(map=.rodata,ks=4,vs=71) R3_w=100 refs=10
+199: (73) *(u8 *)(r1 +1) = r3         ; R1_w=ringbuf_mem(ref_obj_id=10,off=5,sz=64) R3_w=100 refs=10
+200: (71) r3 = *(u8 *)(r2 +2)         ; R2_w=map_value(map=.rodata,ks=4,vs=71) R3_w=112 refs=10
+201: (73) *(u8 *)(r1 +2) = r3         ; R1_w=ringbuf_mem(ref_obj_id=10,off=5,sz=64) R3_w=112 refs=10
+202: (71) r3 = *(u8 *)(r2 +3)         ; R2_w=map_value(map=.rodata,ks=4,vs=71) R3_w=116 refs=10
+203: (73) *(u8 *)(r1 +3) = r3         ; R1_w=ringbuf_mem(ref_obj_id=10,off=5,sz=64) R3_w=116 refs=10
+204: (71) r3 = *(u8 *)(r2 +4)         ; R2_w=map_value(map=.rodata,ks=4,vs=71) R3_w=101 refs=10
+205: (73) *(u8 *)(r1 +4) = r3         ; R1_w=ringbuf_mem(ref_obj_id=10,off=5,sz=64) R3_w=101 refs=10
+206: (71) r3 = *(u8 *)(r2 +5)         ; R2_w=map_value(map=.rodata,ks=4,vs=71) R3_w=115 refs=10
+207: (73) *(u8 *)(r1 +5) = r3         ; R1_w=ringbuf_mem(ref_obj_id=10,off=5,sz=64) R3_w=115 refs=10
+208: (71) r3 = *(u8 *)(r2 +6)         ; R2_w=map_value(map=.rodata,ks=4,vs=71) R3_w=116 refs=10
+209: (73) *(u8 *)(r1 +6) = r3         ; R1_w=ringbuf_mem(ref_obj_id=10,off=5,sz=64) R3_w=116 refs=10
+; info!(&ctx, "Blocked HTTP: {:i}:{} -> {:i}:{}", src_ip, src_port, dst_ip, dst_port);
+210: (79) r1 = *(u64 *)(r10 -16)      ; R1_w=ringbuf_mem(ref_obj_id=10,sz=64) R10=fp0 fp-16=ringbuf_mem(ref_obj_id=10,sz=64) refs=10
+211: (b7) r2 = 13                     ; R2_w=13 refs=10
+; inner
+212: (79) r3 = *(u64 *)(r10 -8)       ; R3=64 R10=fp0 fp-8=64 refs=10
+; if self < rhs {
+213: (2d) if r2 > r3 goto pc+352      ; R2=13 R3=64 refs=10
+214: (b7) r2 = 1                      ; R2_w=1 refs=10
+; unsafe { crate::intrinsics::copy_nonoverlapping(src, dst, count) }
+215: (73) *(u8 *)(r1 +12) = r2        ; R1=ringbuf_mem(ref_obj_id=10,sz=64) R2_w=1 refs=10
+216: (b7) r3 = 15                     ; R3_w=15 refs=10
+; inner
+217: (79) r4 = *(u64 *)(r10 -8)       ; R4_w=64 R10=fp0 fp-8=64 refs=10
+; if self < rhs {
+218: (2d) if r3 > r4 goto pc+347      ; R3_w=15 R4_w=64 refs=10
+219: (b7) r3 = 0                      ; R3_w=0 refs=10
+; unsafe { crate::intrinsics::copy_nonoverlapping(src, dst, count) }
+220: (73) *(u8 *)(r1 +14) = r3        ; R1=ringbuf_mem(ref_obj_id=10,sz=64) R3_w=0 refs=10
+221: (73) *(u8 *)(r1 +13) = r2        ; R1=ringbuf_mem(ref_obj_id=10,sz=64) R2_w=1 refs=10
+222: (b7) r2 = 16                     ; R2_w=16 refs=10
+; inner
+223: (79) r3 = *(u64 *)(r10 -8)       ; R3=64 R10=fp0 fp-8=64 refs=10
+; if self < rhs {
+224: (2d) if r2 > r3 goto pc+341      ; R2=16 R3=64 refs=10
+225: (b7) r2 = 3                      ; R2_w=3 refs=10
+; unsafe { crate::intrinsics::copy_nonoverlapping(src, dst, count) }
+226: (73) *(u8 *)(r1 +15) = r2        ; R1=ringbuf_mem(ref_obj_id=10,sz=64) R2_w=3 refs=10
+; inner
+227: (79) r2 = *(u64 *)(r10 -8)       ; R2_w=64 R10=fp0 fp-8=64 refs=10
+228: (b7) r3 = 17                     ; R3_w=17 refs=10
+; if self < rhs {
+229: (2d) if r3 > r2 goto pc+336      ; R2_w=64 R3_w=17 refs=10
+230: (b7) r3 = 2                      ; R3_w=2 refs=10
+; unsafe { crate::intrinsics::copy_nonoverlapping(src, dst, count) }
+231: (73) *(u8 *)(r1 +16) = r3        ; R1=ringbuf_mem(ref_obj_id=10,sz=64) R3_w=2 refs=10
+232: (bf) r3 = r2                     ; R2_w=64 R3_w=64 refs=10
+233: (07) r3 += -19                   ; R3=45 refs=10
+; if self < rhs {
+234: (25) if r3 > 0xfffffffd goto pc+331      ; R3=45 refs=10
+235: (b7) r3 = 0                      ; R3_w=0 refs=10
+; unsafe { crate::intrinsics::copy_nonoverlapping(src, dst, count) }
+236: (73) *(u8 *)(r1 +18) = r3        ; R1=ringbuf_mem(ref_obj_id=10,sz=64) R3_w=0 refs=10
+237: (b7) r3 = 7                      ; R3_w=7 refs=10
+238: (73) *(u8 *)(r1 +17) = r3        ; R1=ringbuf_mem(ref_obj_id=10,sz=64) R3_w=7 refs=10
+239: (b7) r3 = 26                     ; R3_w=26 refs=10
+; if self < rhs {
+240: (2d) if r3 > r2 goto pc+325      ; R2=64 R3_w=26 refs=10
+; let ptr = unsafe { crate::intrinsics::offset(ptr, offset) };
+241: (bf) r3 = r1                     ; R1=ringbuf_mem(ref_obj_id=10,sz=64) R3_w=ringbuf_mem(ref_obj_id=10,sz=64) refs=10
+242: (07) r3 += 19                    ; R3_w=ringbuf_mem(ref_obj_id=10,off=19,sz=64) refs=10
+; unsafe { crate::intrinsics::copy_nonoverlapping(src, dst, count) }
+243: (18) r4 = 0xffff8d0b188f8f50     ; R4_w=map_value(map=.rodata,ks=4,vs=71) refs=10
+245: (71) r5 = *(u8 *)(r4 +0)         ; R4_w=map_value(map=.rodata,ks=4,vs=71) R5_w=120 refs=10
+246: (73) *(u8 *)(r3 +0) = r5         ; R3_w=ringbuf_mem(ref_obj_id=10,off=19,sz=64) R5_w=120 refs=10
+247: (71) r5 = *(u8 *)(r4 +1)         ; R4_w=map_value(map=.rodata,ks=4,vs=71) R5_w=100 refs=10
+248: (73) *(u8 *)(r3 +1) = r5         ; R3_w=ringbuf_mem(ref_obj_id=10,off=19,sz=64) R5_w=100 refs=10
+249: (71) r5 = *(u8 *)(r4 +2)         ; R4_w=map_value(map=.rodata,ks=4,vs=71) R5_w=112 refs=10
+250: (73) *(u8 *)(r3 +2) = r5         ; R3_w=ringbuf_mem(ref_obj_id=10,off=19,sz=64) R5_w=112 refs=10
+251: (71) r5 = *(u8 *)(r4 +3)         ; R4_w=map_value(map=.rodata,ks=4,vs=71) R5_w=116 refs=10
+252: (73) *(u8 *)(r3 +3) = r5         ; R3_w=ringbuf_mem(ref_obj_id=10,off=19,sz=64) R5_w=116 refs=10
+253: (71) r5 = *(u8 *)(r4 +4)         ; R4_w=map_value(map=.rodata,ks=4,vs=71) R5_w=101 refs=10
+254: (73) *(u8 *)(r3 +4) = r5         ; R3_w=ringbuf_mem(ref_obj_id=10,off=19,sz=64) R5_w=101 refs=10
+255: (71) r5 = *(u8 *)(r4 +5)         ; R4_w=map_value(map=.rodata,ks=4,vs=71) R5_w=115 refs=10
+256: (73) *(u8 *)(r3 +5) = r5         ; R3_w=ringbuf_mem(ref_obj_id=10,off=19,sz=64) R5_w=115 refs=10
+257: (71) r5 = *(u8 *)(r4 +6)         ; R4_w=map_value(map=.rodata,ks=4,vs=71) R5_w=116 refs=10
+258: (73) *(u8 *)(r3 +6) = r5         ; R3=ringbuf_mem(ref_obj_id=10,off=19,sz=64) R5=116 refs=10
+; if self < rhs {
+259: (15) if r2 == 0x1a goto pc+306   ; R2=64 refs=10
+260: (b7) r3 = 3                      ; R3_w=3 refs=10
+; unsafe { crate::intrinsics::copy_nonoverlapping(src, dst, count) }
+261: (73) *(u8 *)(r1 +26) = r3        ; R1=ringbuf_mem(ref_obj_id=10,sz=64) R3_w=3 refs=10
+262: (bf) r3 = r2                     ; R2=64 R3_w=64 refs=10
+263: (07) r3 += -29                   ; R3_w=35 refs=10
+; if self < rhs {
+264: (25) if r3 > 0xfffffffd goto pc+301      ; R3_w=35 refs=10
+265: (b7) r3 = 0                      ; R3_w=0 refs=10
+; unsafe { crate::intrinsics::copy_nonoverlapping(src, dst, count) }
+266: (73) *(u8 *)(r1 +28) = r3        ; R1=ringbuf_mem(ref_obj_id=10,sz=64) R3_w=0 refs=10
+267: (b7) r3 = 24                     ; R3_w=24 refs=10
+268: (73) *(u8 *)(r1 +27) = r3        ; R1=ringbuf_mem(ref_obj_id=10,sz=64) R3_w=24 refs=10
+269: (b7) r3 = 53                     ; R3=53 refs=10
+; if self < rhs {
+270: (2d) if r3 > r2 goto pc+295      ; R2=64 R3=53 refs=10
+; let ptr = unsafe { crate::intrinsics::offset(ptr, offset) };
+271: (bf) r3 = r1                     ; R1=ringbuf_mem(ref_obj_id=10,sz=64) R3_w=ringbuf_mem(ref_obj_id=10,sz=64) refs=10
+272: (07) r3 += 29                    ; R3_w=ringbuf_mem(ref_obj_id=10,off=29,sz=64) refs=10
+; unsafe { crate::intrinsics::copy_nonoverlapping(src, dst, count) }
+273: (18) r4 = 0xffff8d0b188f8f57     ; R4_w=map_value(map=.rodata,ks=4,vs=71,off=7) refs=10
+275: (71) r5 = *(u8 *)(r4 +0)         ; R4_w=map_value(map=.rodata,ks=4,vs=71,off=7) R5_w=120 refs=10
+276: (73) *(u8 *)(r3 +0) = r5         ; R3_w=ringbuf_mem(ref_obj_id=10,off=29,sz=64) R5_w=120 refs=10
+277: (71) r5 = *(u8 *)(r4 +1)         ; R4_w=map_value(map=.rodata,ks=4,vs=71,off=7) R5_w=100 refs=10
+278: (73) *(u8 *)(r3 +1) = r5         ; R3_w=ringbuf_mem(ref_obj_id=10,off=29,sz=64) R5_w=100 refs=10
+279: (71) r5 = *(u8 *)(r4 +2)         ; R4_w=map_value(map=.rodata,ks=4,vs=71,off=7) R5_w=112 refs=10
+280: (73) *(u8 *)(r3 +2) = r5         ; R3_w=ringbuf_mem(ref_obj_id=10,off=29,sz=64) R5_w=112 refs=10
+281: (71) r5 = *(u8 *)(r4 +3)         ; R4_w=map_value(map=.rodata,ks=4,vs=71,off=7) R5_w=116 refs=10
+282: (73) *(u8 *)(r3 +3) = r5         ; R3_w=ringbuf_mem(ref_obj_id=10,off=29,sz=64) R5_w=116 refs=10
+283: (71) r5 = *(u8 *)(r4 +4)         ; R4_w=map_value(map=.rodata,ks=4,vs=71,off=7) R5_w=101 refs=10
+284: (73) *(u8 *)(r3 +4) = r5         ; R3_w=ringbuf_mem(ref_obj_id=10,off=29,sz=64) R5_w=101 refs=10
+285: (71) r5 = *(u8 *)(r4 +5)         ; R4_w=map_value(map=.rodata,ks=4,vs=71,off=7) R5_w=115 refs=10
+286: (73) *(u8 *)(r3 +5) = r5         ; R3_w=ringbuf_mem(ref_obj_id=10,off=29,sz=64) R5_w=115 refs=10
+287: (71) r5 = *(u8 *)(r4 +6)         ; R4_w=map_value(map=.rodata,ks=4,vs=71,off=7) R5_w=116 refs=10
+288: (73) *(u8 *)(r3 +6) = r5         ; R3_w=ringbuf_mem(ref_obj_id=10,off=29,sz=64) R5_w=116 refs=10
+289: (71) r5 = *(u8 *)(r4 +7)         ; R4_w=map_value(map=.rodata,ks=4,vs=71,off=7) R5_w=45 refs=10
+290: (73) *(u8 *)(r3 +7) = r5         ; R3_w=ringbuf_mem(ref_obj_id=10,off=29,sz=64) R5_w=45 refs=10
+291: (71) r5 = *(u8 *)(r4 +8)         ; R4_w=map_value(map=.rodata,ks=4,vs=71,off=7) R5_w=101 refs=10
+292: (73) *(u8 *)(r3 +8) = r5         ; R3_w=ringbuf_mem(ref_obj_id=10,off=29,sz=64) R5_w=101 refs=10
+293: (71) r5 = *(u8 *)(r4 +9)         ; R4_w=map_value(map=.rodata,ks=4,vs=71,off=7) R5_w=98 refs=10
+294: (73) *(u8 *)(r3 +9) = r5         ; R3_w=ringbuf_mem(ref_obj_id=10,off=29,sz=64) R5_w=98 refs=10
+295: (71) r5 = *(u8 *)(r4 +10)        ; R4_w=map_value(map=.rodata,ks=4,vs=71,off=7) R5_w=112 refs=10
+296: (73) *(u8 *)(r3 +10) = r5        ; R3_w=ringbuf_mem(ref_obj_id=10,off=29,sz=64) R5_w=112 refs=10
+297: (71) r5 = *(u8 *)(r4 +11)        ; R4_w=map_value(map=.rodata,ks=4,vs=71,off=7) R5_w=102 refs=10
+298: (73) *(u8 *)(r3 +11) = r5        ; R3_w=ringbuf_mem(ref_obj_id=10,off=29,sz=64) R5_w=102 refs=10
+299: (71) r5 = *(u8 *)(r4 +12)        ; R4_w=map_value(map=.rodata,ks=4,vs=71,off=7) R5_w=47 refs=10
+300: (73) *(u8 *)(r3 +12) = r5        ; R3_w=ringbuf_mem(ref_obj_id=10,off=29,sz=64) R5_w=47 refs=10
+301: (71) r5 = *(u8 *)(r4 +13)        ; R4_w=map_value(map=.rodata,ks=4,vs=71,off=7) R5_w=115 refs=10
+302: (73) *(u8 *)(r3 +13) = r5        ; R3_w=ringbuf_mem(ref_obj_id=10,off=29,sz=64) R5_w=115 refs=10
+303: (71) r5 = *(u8 *)(r4 +14)        ; R4_w=map_value(map=.rodata,ks=4,vs=71,off=7) R5_w=114 refs=10
+304: (73) *(u8 *)(r3 +14) = r5        ; R3_w=ringbuf_mem(ref_obj_id=10,off=29,sz=64) R5_w=114 refs=10
+305: (71) r5 = *(u8 *)(r4 +15)        ; R4_w=map_value(map=.rodata,ks=4,vs=71,off=7) R5_w=99 refs=10
+306: (73) *(u8 *)(r3 +15) = r5        ; R3_w=ringbuf_mem(ref_obj_id=10,off=29,sz=64) R5_w=99 refs=10
+307: (71) r5 = *(u8 *)(r4 +16)        ; R4_w=map_value(map=.rodata,ks=4,vs=71,off=7) R5_w=47 refs=10
+308: (73) *(u8 *)(r3 +16) = r5        ; R3_w=ringbuf_mem(ref_obj_id=10,off=29,sz=64) R5_w=47 refs=10
+309: (71) r5 = *(u8 *)(r4 +17)        ; R4_w=map_value(map=.rodata,ks=4,vs=71,off=7) R5_w=109 refs=10
+310: (73) *(u8 *)(r3 +17) = r5        ; R3_w=ringbuf_mem(ref_obj_id=10,off=29,sz=64) R5_w=109 refs=10
+311: (71) r5 = *(u8 *)(r4 +18)        ; R4_w=map_value(map=.rodata,ks=4,vs=71,off=7) R5_w=97 refs=10
+312: (73) *(u8 *)(r3 +18) = r5        ; R3_w=ringbuf_mem(ref_obj_id=10,off=29,sz=64) R5_w=97 refs=10
+313: (71) r5 = *(u8 *)(r4 +19)        ; R4_w=map_value(map=.rodata,ks=4,vs=71,off=7) R5_w=105 refs=10
+314: (73) *(u8 *)(r3 +19) = r5        ; R3_w=ringbuf_mem(ref_obj_id=10,off=29,sz=64) R5_w=105 refs=10
+315: (71) r5 = *(u8 *)(r4 +20)        ; R4_w=map_value(map=.rodata,ks=4,vs=71,off=7) R5_w=110 refs=10
+316: (73) *(u8 *)(r3 +20) = r5        ; R3_w=ringbuf_mem(ref_obj_id=10,off=29,sz=64) R5_w=110 refs=10
+317: (71) r5 = *(u8 *)(r4 +21)        ; R4_w=map_value(map=.rodata,ks=4,vs=71,off=7) R5_w=46 refs=10
+318: (73) *(u8 *)(r3 +21) = r5        ; R3_w=ringbuf_mem(ref_obj_id=10,off=29,sz=64) R5_w=46 refs=10
+319: (71) r5 = *(u8 *)(r4 +22)        ; R4_w=map_value(map=.rodata,ks=4,vs=71,off=7) R5_w=114 refs=10
+320: (73) *(u8 *)(r3 +22) = r5        ; R3_w=ringbuf_mem(ref_obj_id=10,off=29,sz=64) R5_w=114 refs=10
+321: (71) r5 = *(u8 *)(r4 +23)        ; R4_w=map_value(map=.rodata,ks=4,vs=71,off=7) R5_w=115 refs=10
+322: (73) *(u8 *)(r3 +23) = r5        ; R3_w=ringbuf_mem(ref_obj_id=10,off=29,sz=64) R5_w=115 refs=10
+; if self < rhs {
+323: (15) if r2 == 0x35 goto pc+242   ; R2=64 refs=10
+324: (b7) r5 = 4                      ; R5_w=4 refs=10
+; unsafe { crate::intrinsics::copy_nonoverlapping(src, dst, count) }
+325: (73) *(u8 *)(r1 +53) = r5        ; R1=ringbuf_mem(ref_obj_id=10,sz=64) R5_w=4 refs=10
+326: (bf) r3 = r2                     ; R2=64 R3_w=64 refs=10
+327: (57) r3 &= -2                    ; R3=64 refs=10
+; if self < rhs {
+328: (15) if r3 == 0x36 goto pc+237   ; R3=64 refs=10
+329: (b7) r4 = 0                      ; R4_w=0 refs=10
+; unsafe { crate::intrinsics::copy_nonoverlapping(src, dst, count) }
+330: (73) *(u8 *)(r1 +55) = r4        ; R1=ringbuf_mem(ref_obj_id=10,sz=64) R4_w=0 refs=10
+331: (73) *(u8 *)(r1 +54) = r5        ; R1=ringbuf_mem(ref_obj_id=10,sz=64) R5=4 refs=10
+332: (bf) r5 = r2                     ; R2=64 R5_w=64 refs=10
+333: (57) r5 &= -4                    ; R5_w=64 refs=10
+; if self < rhs {
+334: (15) if r5 == 0x38 goto pc+231   ; R5_w=64 refs=10
+; unsafe { crate::intrinsics::copy_nonoverlapping(src, dst, count) }
+335: (73) *(u8 *)(r1 +59) = r4        ; R1=ringbuf_mem(ref_obj_id=10,sz=64) R4_w=0 refs=10
+336: (73) *(u8 *)(r1 +58) = r4        ; R1=ringbuf_mem(ref_obj_id=10,sz=64) R4_w=0 refs=10
+337: (73) *(u8 *)(r1 +57) = r4        ; R1=ringbuf_mem(ref_obj_id=10,sz=64) R4_w=0 refs=10
+338: (b7) r4 = 126                    ; R4_w=126 refs=10
+339: (73) *(u8 *)(r1 +56) = r4        ; R1=ringbuf_mem(ref_obj_id=10,sz=64) R4_w=126 refs=10
+340: (b7) r4 = 61                     ; R4=61 refs=10
+; if self < rhs {
+341: (2d) if r4 > r2 goto pc+224      ; R2=64 R4=61 refs=10
+342: (b7) r4 = 5                      ; R4_w=5 refs=10
+; unsafe { crate::intrinsics::copy_nonoverlapping(src, dst, count) }
+343: (73) *(u8 *)(r1 +60) = r4        ; R1=ringbuf_mem(ref_obj_id=10,sz=64) R4_w=5 refs=10
+344: (bf) r4 = r2                     ; R2=64 R4_w=64 refs=10
+345: (07) r4 += -63                   ; R4_w=1 refs=10
+; if self < rhs {
+346: (25) if r4 > 0xfffffffd goto pc+219      ; R4_w=1 refs=10
+347: (b7) r4 = 0                      ; R4_w=0 refs=10
+; unsafe { crate::intrinsics::copy_nonoverlapping(src, dst, count) }
+348: (73) *(u8 *)(r1 +62) = r4        ; R1=ringbuf_mem(ref_obj_id=10,sz=64) R4_w=0 refs=10
+349: (b7) r5 = 4                      ; R5_w=4 refs=10
+350: (73) *(u8 *)(r1 +61) = r5        ; R1=ringbuf_mem(ref_obj_id=10,sz=64) R5_w=4 refs=10
+351: (b7) r5 = 67                     ; R5=67 refs=10
+; if self < rhs {
+352: (2d) if r5 > r2 goto pc+213      ; R2=64 R5=67 refs=10
+; fun(data, flags)
+566: (b7) r2 = 0                      ; R2_w=0 refs=10
+567: (85) call bpf_ringbuf_discard#133        ;
+568: (79) r1 = *(u64 *)(r10 -40)      ; R1_w=ctx() R10=fp0 fp-40=ctx()
+; fun(xdp_md, delta)
+569: (18) r2 = 0xffffffdc             ; R2_w=0xffffffdc
+571: (85) call bpf_xdp_adjust_meta#54         ; R0_w=scalar()
+; if bpf_xdp_adjust_meta(ctx.ctx, -meta_size) != 0 {
+572: (55) if r0 != 0x0 goto pc+188    ; R0_w=0
+; tcp_seq: u32::from_be_bytes(unsafe { (*tcphdr).seq }),
+573: (71) r1 = *(u8 *)(r6 +7)
+R6 invalid mem access 'scalar'
+verification time 1300 usec
+stack depth 64
+processed 429 insns (limit 1000000) max_states_per_insn 2 total_states 25 peak_states 25 mark_read 15
+
+
+Caused by:
+    Permission denied (os error 13)
